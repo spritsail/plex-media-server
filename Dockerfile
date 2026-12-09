@@ -5,7 +5,7 @@ ARG TINI_VER=924c4bd6028457188942ecbfdc75e6a343fa9395
 ARG ZLIB_VER=1.4
 ARG LIBXML2_VER=2.15.4
 ARG LIBXSLT_VER=1.1.45
-ARG XMLSTAR_VER=1.6.1
+ARG XMLSTAR_VER=1.7.0
 ARG OPENSSL_VER=3.5.9
 ARG NGHTTP2_VER=1.71.0
 ARG CURL_VER=8.23.0
@@ -188,8 +188,7 @@ ARG XMLSTAR_VER
 ADD xmlstarlet-*.patch /tmp
 WORKDIR /tmp/xmlstarlet
 
-RUN git clone git://git.code.sf.net/p/xmlstar/code --branch $XMLSTAR_VER --depth 1 . \
- && git apply /tmp/xmlstarlet*.patch \
+RUN git clone https://github.com/xmlstarlet/xmlstarlet.git --branch $XMLSTAR_VER --depth 1 . \
  && autoreconf -sif \
  && ./configure \
         --prefix=/usr \
